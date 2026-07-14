@@ -2,6 +2,13 @@
 .*
 !.gitignore
 
+# Root Docker files
+/docker-compose*.yml
+/docker-compose*.yaml
+/Dockerfile
+/Dockerfile.*
+/.dockerignore
+
 # Secrets and local environment
 .env
 .env.*
