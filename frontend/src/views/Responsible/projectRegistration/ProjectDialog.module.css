@@ -1,0 +1,88 @@
+.dialog {
+  display: flex;
+  flex-direction: column;
+  height: 94vh;
+  max-height: 94vh !important;
+  background: #f7f8fa;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 70px rgba(45, 24, 31, 0.28) !important;
+  overflow: hidden !important;
+}
+
+.header {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 5;
+  padding: 18px 64px 18px 24px !important;
+  color: #fff;
+  background: linear-gradient(110deg, #691b32, #92203e);
+  font-size: clamp(1.1rem, 2vw, 1.45rem) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 12px rgba(50, 21, 31, 0.18);
+}
+
+.closeButton {
+  position: absolute !important;
+  top: 10px;
+  right: 12px;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(10px, 2vw, 22px) !important;
+  background: #eef0f3;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.actions {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 5;
+  gap: 8px;
+  padding: 12px 20px !important;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #ddd5d8;
+  box-shadow: 0 -4px 14px rgba(50, 30, 38, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.actions button {
+  min-width: 118px;
+  border-radius: 9px;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.actions button:last-child {
+  background: #691b32;
+}
+
+.actions button:last-child:hover {
+  background: #8d2344;
+}
+
+@media (max-width: 600px) {
+  .dialog {
+    max-height: 100vh;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}

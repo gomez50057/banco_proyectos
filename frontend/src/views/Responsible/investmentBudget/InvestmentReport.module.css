@@ -1,0 +1,316 @@
+.projectReport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.projectReport p {
+  margin: 0;
+}
+
+.reportContainer {
+  width: 100%;
+  max-width: 841.89px;
+  height: 595.28px;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background-color: #fff;
+}
+
+.printButton {
+  position: absolute;
+  top: -25px;
+  right: 10px;
+  padding: 10px 20px;
+  background-color: var(--doradoOsc);
+  color: var(--blanco);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+.sideImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.sideImagePajaro {
+  height: 200px;
+  opacity: 0.9;
+  position: absolute;
+  right: 0;
+  width: auto;
+  z-index: 1;
+  bottom: 10px;
+}
+
+.rectanglePdf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 551px;
+  border-radius: 0 0 40px 0;
+  border-right: 2px solid #691B32;
+  border-bottom: 2px solid #691B32;
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.15);
+  z-index: 300;
+}
+
+.rectangleContent {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  width: 100%;
+  height: auto;
+  gap: 10px;
+  justify-content: space-evenly;
+}
+
+.section,
+.inlineSection {
+  margin-bottom: 10px;
+}
+
+.beneficiariosSection {
+  margin-bottom: 10px;
+}
+
+.beneficiariosNumber {
+  display: flex;
+  flex-direction: column;
+}
+
+.label,
+.value,
+.valueNumBe,
+.labelNumBe,
+.labelSector,
+.valueSector,
+.labelTxtBene,
+.valueProjectName,
+.labelContainer,
+.valueContainer,
+.valueInversionEstimada {
+  display: block;
+}
+
+.inlineLabel {
+  display: inline;
+}
+
+.label,
+.inlineLabel {
+  font-size: 15px;
+  font-weight: bold;
+  color: #bc955b;
+}
+
+.labelContainer {
+  font-size: 18px;
+  font-weight: bold;
+  color: #bc955b;
+}
+
+.labelNumBe {
+  font-size: 12px;
+  color: #98989a;
+  font-weight: 700;
+}
+
+.labelSector {
+  font-size: 18px;
+  color: #bc955b;
+  font-weight: 800;
+}
+
+.labelTxtBene {
+  font-size: 18px;
+  font-weight: bold;
+  color: #bc955b;
+  margin-top: -8px;
+}
+
+.value,
+.inlineValue {
+  font-size: 12px;
+  color: #98989a;
+  margin-left: 3px;
+}
+
+.valueContainer {
+  font-size: 9.5px;
+  color: #98989a;
+  text-align: justify;
+}
+
+.valueInversionEstimada {
+  font-size: 20px;
+  color: #98989a;
+  font-weight: 500;
+}
+
+.valueProjectName {
+  width: 95%;
+  font-size: 16px;
+  text-align: justify;
+  color: #DEC9A3;
+  font-weight: 700;
+}
+
+.valueNumBe {
+  font-size: 22px;
+  color: #98989a;
+  font-weight: 500;
+}
+
+.valueSector {
+  font-size: 0.7rem;
+  color: #98989a;
+  font-weight: 500;
+}
+
+.footerPdf {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 100px;
+  width: 100%;
+  z-index: 2;
+}
+
+.dependencyName {
+  position: absolute;
+  bottom: 5px;
+  left: 10px;
+  z-index: 2;
+}
+
+.dependencyName p {
+  color: var(--blanco);
+  font-weight: 600;
+  margin: 0;
+}
+
+.footerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-left: 180px;
+  padding: 10px 20px 20px 10px;
+}
+
+.projectName {
+  width: 95%;
+  height: auto;
+  background-color: #691B32;
+  border-bottom-right-radius: 40px;
+  border-right: 7px solid #fff;
+  border-bottom: 7px solid #fff;
+  padding: 9px;
+  margin: 0 0 0 -10px;
+  z-index: 200;
+}
+
+.projectContainer {
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.textContainer {
+  width: 450px;
+  padding: 0 9px 0 0;
+}
+
+.imageContainer {
+  align-items: center;
+  background: linear-gradient(90deg, #be3157, #92203e, #841e3b, #761d36, #691b32);
+  border-radius: 10px;
+  box-shadow: 10px 10px 15px #0000004d;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 440px;
+  justify-content: flex-end;
+  margin-top: -40px;
+  overflow: hidden;
+  padding: 50px 0;
+  width: 220px;
+  z-index: 100;
+}
+
+.secretariatLogo {
+  width: auto;
+  height: 110px;
+}
+
+.investmentImage {
+  width: 95%;
+  height: auto;
+}
+
+.secretariatLogo img,
+.investmentImage img {
+  width: 100%;
+  height: auto;
+}
+
+.secretariatLogo img {
+  max-height: 110px;
+  padding: 0 10px;
+}
+
+.investmentImage img {
+  max-height: 215px;
+}
+
+.imageBeneficiarios {
+  width: 50px;
+  height: auto;
+  margin-right: 7px;
+}
+
+.inlineSection,
+.sectionCobertura {
+  display: flex;
+  align-items: center;
+}
+
+.mapContainer {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  z-index: 200;
+  border-radius: 0 0 40px 0;
+}
+
+@media print {
+  .printButton {
+    display: none;
+  }
+
+  .reportContainer {
+    transform: scale(1.1);
+  }
+}
+
+:global(.leaflet-container .leaflet-control-attribution) {
+  opacity: 0;
+}

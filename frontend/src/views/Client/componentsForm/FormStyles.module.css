@@ -1,0 +1,792 @@
+.formularioContainer {
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--blanco);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formularioContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formularioContainer p {
+  margin: 0 0 10px;
+}
+
+.formRow {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.formRowButton {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.formRowButton .submitButton {
+  width: 150px;
+}
+
+.formGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  border-radius: 0 0 60px 60px;
+  background: linear-gradient(to right, #a02142, #92203e, #841e3b, #761d36, #691b32);
+  box-shadow: 0 10px 20px 4px rgba(0, 0, 0, 0.3);
+  transition: 1.5s;
+}
+
+.banner h1 {
+  color: var(--doradoClr);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2vw + 1rem, 3rem);
+  width: 80%;
+  text-align: center;
+  margin: 40px 0 0;
+}
+
+.banner:hover {
+  box-shadow: 0 10px 20px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-5vh);
+}
+
+.formTitle {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-weight: 500;
+  margin-top: 90px;
+}
+
+.formTitle h3 {
+  color: var(--vinoClr);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.formTitle img {
+  width: 10%;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sectionTitle h3 {
+  width: auto;
+  color: var(--vinoOsc);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.lineForm {
+  width: 100%;
+  height: 2px;
+  margin: 2% 0;
+  background-color: var(--doradoOsc);
+  box-shadow: 0 2px 2px rgba(222, 201, 163, 0.5);
+}
+
+.formularioContainer input,
+.formularioContainer textarea,
+.formularioContainer select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.projectDate input[type="text"] {
+  width: 25%;
+}
+
+.fileInputGroup {
+  display: flex;
+  align-items: center;
+  margin: 15px 0 5px;
+}
+
+.fileInputGroup input[type="file"] {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.addFileButton,
+.submitButton {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.addFileButton {
+  margin-top: 5px;
+  background-color: #28a745;
+}
+
+.addFileButton:hover {
+  background-color: #218838;
+}
+
+.submitButton {
+  background-color: #007bff;
+}
+
+.submitButton:hover {
+  background-color: #0056b3;
+}
+
+.addFileButton:disabled,
+.fileInputGroup button:disabled {
+  background-color: #ccc;
+}
+
+.fileInputGroup button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  background-color: #dc3545;
+  color: white;
+}
+
+.formularioContainer textarea {
+  resize: vertical;
+}
+
+.error {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.formGroup .error {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.formularioContainer button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.fuentesFinanciamiento {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rentabilidad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cargaDocumentacion {
+  flex: 1 0 49%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.cargaDocumentacion:nth-child(2n+1) {
+  background-color: #f2f2f2;
+}
+
+.cargaDocumentacion:nth-child(2n) {
+  background-color: #e0e0e0;
+}
+
+.textAplica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.textAplica label:first-child {
+  width: 50%;
+  font-weight: bold;
+  color: #333;
+}
+
+.checkAplica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(8px, 2.5vw, 16px);
+  inline-size: clamp(260px, 92vw, 40%);
+  padding-block: 10px;
+  padding-inline: 0;
+}
+
+.checkAplica > * {
+  flex: 1 1 auto;
+  min-inline-size: clamp(120px, 40vw, 240px);
+}
+
+.checkAplica label {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #555;
+  cursor: pointer;
+  position: relative;
+  padding-left: 35px;
+  transition: color 0.3s ease-in-out;
+}
+
+.checkAplica label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.customCheckbox {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  transform: translateY(-50%);
+}
+
+.checkAplica label input:checked + .customCheckbox {
+  background-color: #691b32;
+  border-color: #691b32;
+}
+
+.checkAplica label input:checked + .customCheckbox::after {
+  content: '\2713';
+  color: white;
+  font-size: 1rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease-in-out;
+  opacity: 1;
+}
+
+.checkAplica label:hover .customCheckbox {
+  border-color: #888;
+  background-color: #f0f0f0;
+}
+
+.checkAplica label:focus-within .customCheckbox {
+  border-color: #691b32;
+  box-shadow: 0 0 5px rgba(105, 27, 50, 0.5);
+}
+
+.dropzone {
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  background-color: #fafafa;
+  transition: border-color 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.dropzone:hover {
+  border-color: #999;
+}
+
+.dropzone p {
+  color: #888;
+  font-size: 1rem;
+}
+
+.dropzone ul {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.dropzone ul li {
+  background-color: #f1f1f1;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropzone ul li:hover {
+  background-color: #e2e2e2;
+}
+
+.dropzone ul li::before {
+  content: '\1F4C4';
+  margin-right: 10px;
+}
+
+.cargaDocumentacion .error {
+  color: #ff4d4d;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.cargaDocumentacion button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.cargaDocumentacion button:hover {
+  background-color: #ff0000;
+}
+
+.tooltipIconContainer {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.tooltipIcon,
+.tooltipIconSupport {
+  position: relative;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.tooltipImage {
+  width: 30px;
+  height: 30px;
+}
+
+.tooltipText {
+  visibility: hidden;
+  width: 300px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  background-color: var(--grisOsc);
+  color: var(--blanco);
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltipIcon:hover .tooltipText,
+.tooltipIconSupport:hover .tooltipText {
+  visibility: visible;
+  opacity: 1;
+}
+
+.fieldNote {
+  color: var(--grisOsc);
+  font-size: 0.85rem;
+}
+
+.formSelect {
+  margin-bottom: 20px;
+}
+
+.errorSummary {
+  background-color: #ffe6e6;
+  border: 1px solid red;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.errorSummary p {
+  margin: 0 0 5px;
+  font-weight: bold;
+  color: red;
+}
+
+.errorSummary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.errorItem {
+  color: #d9534f;
+  font-size: 0.9rem;
+}
+
+.errorMessage {
+  background-color: #ffe6e6;
+  border: 1px solid red;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 15px;
+  color: red;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+/* Formulario compartido: estos estilos también aplican dentro de diálogos. */
+.projectForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  padding: clamp(12px, 2vw, 24px);
+  color: #2f2930;
+  background: #f7f8fa;
+  border-radius: 16px;
+}
+
+.projectForm .formRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.projectForm .formGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e6e1e3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(50, 30, 38, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.projectForm .formGroup:focus-within {
+  border-color: #9d2449;
+  box-shadow: 0 0 0 3px rgba(157, 36, 73, 0.1);
+}
+
+.projectForm .formGroup > label {
+  min-height: 24px;
+  margin-bottom: 8px;
+  color: #3d3135;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.projectForm input:not([type='checkbox']):not([type='radio']),
+.projectForm textarea,
+.projectForm select {
+  width: 100%;
+  margin: 0;
+  padding: 11px 12px;
+  color: #30272a;
+  background: #fff;
+  border: 1px solid #cfc7ca;
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.projectForm textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.projectForm input:not([type='checkbox']):not([type='radio']):focus,
+.projectForm textarea:focus,
+.projectForm select:focus {
+  border-color: #9d2449;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(157, 36, 73, 0.12);
+}
+
+.projectForm input[readonly] {
+  color: #685d61;
+  background: #f0edef;
+  cursor: not-allowed;
+}
+
+.projectForm .formSelect {
+  margin: 0;
+}
+
+.projectForm .formSelect > div {
+  min-height: 44px;
+}
+
+.projectForm .sectionTitle {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(105, 27, 50, 0.1), rgba(188, 149, 92, 0.08));
+  border-left: 4px solid #9d2449;
+  border-radius: 0 10px 10px 0;
+}
+
+.projectForm .sectionTitle h3 {
+  margin: 0;
+  color: #691b32;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.projectForm .lineForm {
+  display: none;
+}
+
+.requiredMark {
+  position: relative;
+  display: inline-flex;
+  margin-left: 4px;
+  color: #c62828;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: help;
+}
+
+.requiredMark::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 180px;
+  padding: 6px 9px;
+  color: #fff;
+  background: #352a2e;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.requiredMark:hover::after,
+.requiredMark:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.requiredMark:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #9d2449;
+  outline-offset: 2px;
+}
+
+.adminFieldControls {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #d8cfd2;
+}
+
+.adminCheckboxLabel,
+.adminToggle label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f2739;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.adminCheckboxLabel input,
+.adminToggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #9d2449;
+}
+
+.projectForm .adminObservation {
+  min-height: 72px;
+  margin-top: 10px;
+  background: #fffaf4;
+}
+
+.projectForm > button[type='submit'] {
+  align-self: flex-end;
+  min-width: 150px;
+  padding: 11px 22px;
+  color: #fff;
+  background: #691b32;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.projectForm > button[type='submit']:hover {
+  background: #8d2344;
+}
+
+.projectForm > button[type='submit']:disabled {
+  background: #aaa2a5;
+  cursor: wait;
+}
+
+.projectForm .rentabilidad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.projectForm .rentabilidad > p {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  color: #55484d;
+  background: #fff9ef;
+  border: 1px solid #ead8b8;
+  border-radius: 10px;
+  line-height: 1.55;
+}
+
+.projectForm .cargaDocumentacion,
+.projectForm .cargaDocumentacion:nth-child(n) {
+  width: auto;
+  margin: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e2dadd;
+  border-radius: 12px;
+}
+
+.projectForm .textAplica {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.projectForm .checkAplica {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 210px;
+  padding: 0;
+}
+
+.projectForm .dropzone {
+  width: 100%;
+  padding: 24px 16px;
+  background: #fbfafb;
+  border-color: #b8aeb1;
+}
+
+.projectForm .dropzone:hover,
+.projectForm .dropzone:focus-within {
+  background: #fff8fa;
+  border-color: #9d2449;
+}
+
+.projectForm .fileInputGroup {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .checkAplica {
+    inline-size: clamp(320px, 60vw, 40%);
+    gap: clamp(10px, 2vw, 18px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .checkAplica {
+    inline-size: 40%;
+  }
+}
+
+@media (max-width: 768px) {
+  .projectForm {
+    padding: 10px;
+  }
+
+  .projectForm .rentabilidad {
+    grid-template-columns: 1fr;
+  }
+
+  .projectForm .textAplica {
+    flex-direction: column;
+  }
+
+  .projectForm .textAplica label:first-child,
+  .projectForm .checkAplica {
+    width: 100%;
+  }
+
+  .formRow {
+    flex-direction: column;
+  }
+
+  .cargaDocumentacion {
+    padding: 10px;
+  }
+
+  .textAplica label:first-child {
+    width: 60%;
+  }
+
+  .cargaDocumentacion .checkAplica {
+    width: 100%;
+  }
+
+  .dropzone {
+    padding: 15px;
+  }
+
+  .dropzone ul li {
+    font-size: 0.8rem;
+  }
+}

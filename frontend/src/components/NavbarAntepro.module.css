@@ -1,0 +1,117 @@
+.nav {
+  position: static;
+  width: 100%;
+  z-index: 1000;
+  transition: top 0.3s ease-in-out, backdrop-filter 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.active {
+  top: 0;
+}
+
+.hidden {
+  top: -150px;
+}
+
+.scrolled {
+  backdrop-filter: blur(10px);
+  background-color: hsla(345, 3%, 24%, 0.5);
+}
+
+.list {
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 99%;
+  height: auto;
+  margin: 0;
+  padding: 2px 10px;
+  text-decoration: none;
+  background-color: hsla(240, 33%, 96%, 0.81);
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(3px);
+  border-radius: 100vw;
+}
+
+.brand,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.brand img {
+  width: auto;
+  height: 30px;
+}
+
+.list li {
+  margin: 0 10px;
+}
+
+.list li a {
+  display: block;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--vinoOsc);
+}
+
+.list li a:hover {
+  color: var(--vinoClr);
+  text-decoration: underline;
+}
+
+.option {
+  font-weight: 600 !important;
+  font-size: 1.2rem !important;
+}
+
+.circle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blanco);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.19);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.circle img {
+  width: auto;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.circle:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+.circle::after {
+  content: attr(data-username);
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  background-color: var(--doradoClr);
+  color: var(--vinoOsc);
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  font-weight: 600;
+  transition: opacity 0.3s;
+}
+
+.circle:hover::after {
+  opacity: 1;
+  visibility: visible;
+}

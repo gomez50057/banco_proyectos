@@ -1,0 +1,165 @@
+.tableGrid,
+.tableGridPro,
+.tableGridPublic {
+  width: min(calc(100% - 32px), 1600px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(248, 243, 245, 0.9));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 38px rgba(53, 31, 39, 0.16);
+  border-radius: 24px;
+}
+
+.tableGrid {
+  margin: 20px auto;
+  padding: 16px;
+}
+
+.tableGridPro {
+  margin: 30px auto 12px;
+  padding: 8px;
+}
+
+.tableGridPublic {
+  margin: 110px auto 12px;
+  padding: 8px;
+}
+
+.tableGrid .tableGrid {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.tableGrid :global(.MuiDataGrid-root),
+.tableGridPro :global(.MuiDataGrid-root),
+.tableGridPublic :global(.MuiDataGrid-root) {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.tableGrid :global(.MuiDataGrid-main),
+.tableGridPro :global(.MuiDataGrid-main),
+.tableGridPublic :global(.MuiDataGrid-main) {
+  min-width: 0;
+}
+
+.tableGrid :global(.MuiDataGrid-columnHeader),
+.tableGridPro :global(.MuiDataGrid-columnHeader),
+.tableGridPublic :global(.MuiDataGrid-columnHeader),
+.tableGrid :global(.MuiDataGrid-cell),
+.tableGridPro :global(.MuiDataGrid-cell),
+.tableGridPublic :global(.MuiDataGrid-cell) {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tableGrid :global(.MuiDataGrid-columnHeaderTitle),
+.tableGridPro :global(.MuiDataGrid-columnHeaderTitle),
+.tableGridPublic :global(.MuiDataGrid-columnHeaderTitle),
+.tableGrid :global(.MuiDataGrid-cellContent),
+.tableGridPro :global(.MuiDataGrid-cellContent),
+.tableGridPublic :global(.MuiDataGrid-cellContent) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tableGrid :global(.MuiDataGrid-virtualScroller),
+.tableGridPro :global(.MuiDataGrid-virtualScroller),
+.tableGridPublic :global(.MuiDataGrid-virtualScroller) {
+  overflow-x: auto;
+}
+
+.actionsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.crudButton {
+  min-width: 0 !important;
+  width: 100%;
+  max-width: 108px;
+  box-sizing: border-box;
+  background: #691b32 !important;
+  border: 1px solid #691b32;
+  border-radius: 9px;
+  color: #fff !important;
+  cursor: pointer;
+  margin: 0;
+  padding: 6px 10px;
+  transition: background .2s, box-shadow .2s, transform .2s;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none !important;
+  box-shadow: none !important;
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.crudButton:hover {
+  background: #92203e !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgba(105, 27, 50, 0.24) !important;
+  transform: translateY(-1px);
+}
+
+.crudButton:disabled {
+  color: #fff !important;
+  background: #978b8f !important;
+  border-color: #978b8f;
+}
+
+.tableGrid :global(.MuiButton-outlined) {
+  color: #691b32;
+  border-color: rgba(105, 27, 50, 0.45);
+  border-radius: 9px;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.tableGrid :global(.MuiButton-outlined:hover) {
+  color: #fff;
+  background: #691b32;
+  border-color: #691b32;
+}
+
+@media (max-width: 768px) {
+  .tableGrid,
+  .tableGridPro,
+  .tableGridPublic {
+    width: calc(100% - 20px);
+    border-radius: 16px;
+    padding: 6px;
+  }
+
+  .tableGrid {
+    margin: 12px auto;
+  }
+
+  .tableGridPro {
+    margin: 18px auto 10px;
+  }
+
+  .tableGridPublic {
+    margin: 90px auto 10px;
+  }
+
+  .actionsContainer {
+    padding: 3px;
+  }
+
+  .crudButton {
+    max-width: 84px;
+    padding: 4px 6px;
+    font-size: 0.72rem !important;
+  }
+}
