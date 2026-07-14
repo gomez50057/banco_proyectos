@@ -1,0 +1,25 @@
+PROJECT_STATUS_LINKED = 'Vinculado'
+PROJECT_STATUS_INCOMPLETE = 'Expediente incompleto'
+PROJECT_STATUS_PAUSED = 'Pausado'
+PROJECT_STATUS_CHOICES = [
+    (PROJECT_STATUS_LINKED, PROJECT_STATUS_LINKED),
+    (PROJECT_STATUS_INCOMPLETE, PROJECT_STATUS_INCOMPLETE),
+    (PROJECT_STATUS_PAUSED, PROJECT_STATUS_PAUSED),
+]
+PROJECT_STATUS_VALUES = {PROJECT_STATUS_LINKED, PROJECT_STATUS_INCOMPLETE, PROJECT_STATUS_PAUSED}
+PROJECT_STATUS_ALIASES = {
+    'Atendido': PROJECT_STATUS_LINKED,
+    'En Proceso': PROJECT_STATUS_INCOMPLETE,
+    'Registrado': PROJECT_STATUS_INCOMPLETE,
+}
+
+PROJECT_IMPACT_CHOICES = [
+    ('Estatal', 'Estatal'),
+    ('Regional', 'Regional'),
+    ('Metropolitano', 'Metropolitano'),
+    ('Municipal', 'Municipal'),
+]
+
+
+def normalize_project_status(value):
+    return PROJECT_STATUS_ALIASES.get(value, value)
