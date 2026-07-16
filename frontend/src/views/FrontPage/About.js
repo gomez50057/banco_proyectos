@@ -43,7 +43,7 @@ const About = () => (
       </motion.div>
 
       <motion.div className={styles.visual} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0.08 }}>
-        <img src="/img_banco/backAbout.webp" alt="Paisaje territorial de Hidalgo" />
+        <img src="/img/backAbout.png" alt="Paisaje territorial de Hidalgo" />
       </motion.div>
     </div>
 
