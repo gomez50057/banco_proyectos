@@ -87,7 +87,6 @@ const buildReviewRows = (requirements, checks) => requirements.map(([key, label,
 
 const buildValidatorHtml = (values, checks) => {
   const body = `Por medio del presente, y referente al proyecto, recibido el día <strong>${escapeHtml(formatDate(values.receivedDate, false))}</strong> en la Unidad de Planeación y Prospectiva de Hidalgo, por parte de <strong>${escapeHtml(values.sender)}</strong>. Me permito hacer de su conocimiento lo siguiente, una vez revisado el expediente por el área técnica de la Dirección General de Proyectos, Estudios y Prospectiva (DGPEyP), y conforme a los criterios establecidos para la revisión técnica, se ha determinado que el expediente se encuentra <strong>${escapeHtml(values.fileStatus)}</strong>. A continuación, se detallan las observaciones correspondientes, con el fin de que puedan ser solventadas en su totalidad.`;
-  const notes = [values.noteMia, values.noteEditable, values.noteAutocad].filter(Boolean);
 
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Validador ${escapeHtml(values.folio)}</title>
   <style>
@@ -116,7 +115,7 @@ const buildValidatorHtml = (values, checks) => {
     .review-table th:last-child { width: 18%; }
     .review-table.main td { height: .29in; }
     .review-table.complementary td { height: .39in; }
-    .notes { left: 1.18in; top: 5.3in; width: 6.35in; height: .62in; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5pt; font-weight: 700; line-height: 1.35; text-align: center; }
+    .notes { left: 1.18in; top: 5.3in; width: 6.35in; height: .62in; display: flex; align-items: center; justify-content: center; font-size: 10.5pt; font-weight: 700; line-height: 1.35; text-align: center; white-space: pre-line; }
     @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
   </style></head><body>
     <section class="page" style="background-image:url('${window.location.origin}/templates/validator/page-1.png')">
@@ -134,7 +133,7 @@ const buildValidatorHtml = (values, checks) => {
         <div class="review-title">INFORMACIÓN COMPLEMENTARIA</div>
         <table class="review-table complementary"><thead><tr><th>DOCUMENTACIÓN</th><th>SÍ</th><th>NO</th><th>NO APLICA</th></tr></thead><tbody>${buildReviewRows(COMPLEMENTARY_REQUIREMENTS, checks)}</tbody></table>
       </div>
-      <div class="replace notes fit" data-min-font="10">${notes.map((note) => `<div>**${escapeHtml(note)}**</div>`).join('')}</div>
+      <div class="replace notes fit" data-min-font="10">${escapeHtml(values.technicalNotes)}</div>
     </section>
     <script>
       document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach((element) => {
@@ -158,20 +157,24 @@ const createInitialValues = (project) => {
   const municipality = firstValue(project.municipio) || project.municipio_ayuntamiento || '';
   const locality = project.localidad || '';
   const year = new Date().getFullYear();
-  const name = [project.nombre_registrante, project.apellido_paterno, project.apellido_materno].filter(Boolean).join(' ');
+  const recipientNameExample = [project.nombre_registrante, project.apellido_paterno, project.apellido_materno].filter(Boolean).join(' ');
   return {
     issueDate: new Date().toISOString().slice(0, 10),
     receivedDate: project.fecha_registro || '',
     folio: `DGPEyP/0014/${year}`,
-    recipientName: name || '',
-    recipientRole: `DELEGADO MUNICIPAL DE LA LOCALIDAD “${locality}”`,
+    recipientName: '',
+    recipientNameExample,
+    recipientRole: '',
+    recipientRoleExample: `DELEGADO MUNICIPAL DE LA LOCALIDAD “${locality}”`,
     municipality,
     sender: `del delegado de la localidad “${locality}” municipio de ${municipality}`,
     fileStatus: 'incompleto',
     projectName: project.nombre_proyecto || '',
-    noteMia: 'Requiere del estudio de impacto ambiental (MIA)',
-    noteEditable: 'Expediente en general versión editable (Word, Excel, DWG)',
-    noteAutocad: 'Proyecto Ejecutivo (DWG AutoCAD)',
+    technicalNotes: [
+      '**Requiere del estudio de impacto ambiental (MIA)**',
+      '**Expediente en general versión editable (Word, Excel, DWG)**',
+      '**Proyecto Ejecutivo (DWG AutoCAD)**',
+    ].join('\n'),
   };
 };
 
@@ -214,8 +217,8 @@ const ValidatorPdfDialog = ({ open, onClose, project = {} }) => {
           <TextField label="Folio después de UPLAPH/" value={values.folio} onChange={setValue('folio')} required />
           <TextField label="Fecha de recepción" type="date" value={values.receivedDate} onChange={setValue('receivedDate')} slotProps={{ inputLabel: { shrink: true } }} required />
           <TextField label="Estado del expediente" value={values.fileStatus} onChange={setValue('fileStatus')} required />
-          <TextField label="Nombre del destinatario" value={values.recipientName} onChange={setValue('recipientName')} required />
-          <TextField label="Cargo y localidad" value={values.recipientRole} onChange={setValue('recipientRole')} required />
+          <TextField label="Nombre del destinatario" value={values.recipientName} onChange={setValue('recipientName')} placeholder={values.recipientNameExample || 'NOMBRE DEL DESTINATARIO'} required />
+          <TextField label="Cargo y localidad" value={values.recipientRole} onChange={setValue('recipientRole')} placeholder={values.recipientRoleExample} required />
           <TextField label="Municipio" value={values.municipality} onChange={setValue('municipality')} required />
           <TextField label="Nombre exacto del proyecto" value={values.projectName} onChange={setValue('projectName')} required />
           <TextField label="Remitente mencionado en el cuerpo" value={values.sender} onChange={setValue('sender')} required sx={{ gridColumn: '1 / -1' }} />
@@ -235,11 +238,14 @@ const ValidatorPdfDialog = ({ open, onClose, project = {} }) => {
         ))}
 
         <h3 style={{ color: '#691b32', margin: '28px 0 12px' }}>Notas técnicas</h3>
-        <div style={{ display: 'grid', gap: 12 }}>
-          <TextField label="Nota MIA" value={values.noteMia} onChange={setValue('noteMia')} />
-          <TextField label="Nota de archivos editables" value={values.noteEditable} onChange={setValue('noteEditable')} />
-          <TextField label="Nota de proyecto ejecutivo" value={values.noteAutocad} onChange={setValue('noteAutocad')} />
-        </div>
+        <TextField
+          label="Notas técnicas"
+          value={values.technicalNotes}
+          onChange={setValue('technicalNotes')}
+          multiline
+          minRows={4}
+          fullWidth
+        />
       </DialogContent>
       <DialogActions sx={{ p: 2 }}>
         <Button onClick={onClose}>Cancelar</Button>
