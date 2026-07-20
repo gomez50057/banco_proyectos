@@ -15,7 +15,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import ProjectForm from '@/features/projects/components/ProjectForm';
 import {
-  PROJECT_DOCUMENT_FIELDS,
+  ALL_PROJECT_DOCUMENT_FIELDS,
   createProjectFormValues,
   getExistingProjectDocuments,
   withoutProjectDocuments,
@@ -45,7 +45,7 @@ const prepareUpdatePayload = (values) => {
 const uploadNewDocuments = async (projectId, values) => {
   const csrfToken = Cookies.get('csrftoken');
 
-  for (const { field, type } of PROJECT_DOCUMENT_FIELDS) {
+  for (const { field, type } of ALL_PROJECT_DOCUMENT_FIELDS) {
     const files = (values[field] || []).filter((file) => file instanceof File);
 
     for (const file of files) {
@@ -93,6 +93,7 @@ const ProjectDialog = ({ open, onClose, project = {}, onSubmit, isEditMode }) =>
       const detail = error.response?.data?.detail
         || error.response?.data?.error
         || error.response?.data?.message
+        || Object.values(error.response?.data || {}).flat()[0]
         || error.message;
       setErrorMessage(typeof detail === 'string' ? detail : 'No fue posible guardar el proyecto.');
     } finally {
@@ -128,6 +129,7 @@ const ProjectDialog = ({ open, onClose, project = {}, onSubmit, isEditMode }) =>
               {errorMessage && <Alert severity="error" sx={{ mb: 2 }}>{errorMessage}</Alert>}
               <ProjectForm
                 adminMode
+                showValidatorEvidence={isEditMode}
                 confirmationTitle="¿Actualizar este proyecto?"
                 confirmationMessage="Se guardarán los cambios, bloqueos, retroalimentación y documentos nuevos del proyecto. Los anexos existentes se conservarán."
                 confirmationLabel="Sí, actualizar"

@@ -50,6 +50,7 @@ class FormProjectSerializer(ProjectStatusSerializerMixin, serializers.ModelSeria
     render = serializers.SerializerMethodField()
     fotografia_render_proyecto = serializers.SerializerMethodField()
     otros_estudios = serializers.SerializerMethodField()
+    evidencia_reporte_validador = serializers.SerializerMethodField()
     
     user = UserRelatedField(queryset=User.objects.all())
 
@@ -90,6 +91,9 @@ class FormProjectSerializer(ProjectStatusSerializerMixin, serializers.ModelSeria
 
     def get_otros_estudios(self, obj):
         return self.serialize_documents(obj, DocumentSerializer, 'otros_estudios')
+
+    def get_evidencia_reporte_validador(self, obj):
+        return self.serialize_documents(obj, DocumentSerializer, 'evidencia_reporte_validador')
 
 class BulkCreateProjectSerializer(ProjectStatusSerializerMixin, serializers.ModelSerializer):
     estatus = serializers.CharField(required=False)

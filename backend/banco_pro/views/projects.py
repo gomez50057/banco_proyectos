@@ -1,6 +1,9 @@
 import json
 import logging
 from datetime import datetime
+from pathlib import Path
+
+from PIL import Image, UnidentifiedImageError
 
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
@@ -21,11 +24,36 @@ from .pagination import paginate, paginated_response
 from banco_pro.models.projects import Document, FormProject
 from banco_pro.serializers.projects import BulkCreateProjectSerializer, DocumentSerializer, FormProjectSerializer
 from banco_pro.services.project_ids import build_project_id
-from banco_pro.services.permissions import can_access_owned_object, is_project_manager
+from banco_pro.services.permissions import can_access_owned_object, is_project_manager, is_responsable
 from banco_pro.models.shared import PROJECT_STATUS_VALUES, normalize_project_status
 
 
 logger = logging.getLogger(__name__)
+
+VALIDATOR_EVIDENCE_TYPE = 'evidencia_reporte_validador'
+VALIDATOR_EVIDENCE_IMAGE_EXTENSIONS = {
+    '.bmp', '.gif', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp',
+}
+
+
+def _validator_evidence_error(uploaded_file):
+    extension = Path(uploaded_file.name).suffix.lower()
+
+    if extension == '.pdf':
+        signature = uploaded_file.read(5)
+        uploaded_file.seek(0)
+        return None if signature == b'%PDF-' else 'El archivo PDF no es válido.'
+
+    if extension not in VALIDATOR_EVIDENCE_IMAGE_EXTENSIONS:
+        return 'Solo se permiten archivos de imagen o PDF.'
+
+    try:
+        Image.open(uploaded_file).verify()
+        uploaded_file.seek(0)
+        return None
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError):
+        uploaded_file.seek(0)
+        return 'El archivo de imagen no es válido.'
 
 
 def _normalize_project_status_row(row):
@@ -404,6 +432,34 @@ class DocumentUploadView(APIView):
         if not can_access_owned_object(request.user, project):
             return Response({"error": "No autorizado"}, status=status.HTTP_403_FORBIDDEN)
         
+        document_type = request.data.get('document_type')
+        if document_type == VALIDATOR_EVIDENCE_TYPE:
+            if not is_responsable(request.user):
+                return Response({"error": "Solo el rol responsable puede subir estas evidencias."}, status=status.HTTP_403_FORBIDDEN)
+
+            uploaded_file = request.FILES.get('file')
+            if not uploaded_file:
+                return Response({"file": ["Selecciona un archivo."]}, status=status.HTTP_400_BAD_REQUEST)
+
+            validation_error = _validator_evidence_error(uploaded_file)
+            if validation_error:
+                return Response({"file": [validation_error]}, status=status.HTTP_400_BAD_REQUEST)
+
+            with transaction.atomic():
+                project = FormProject.objects.select_for_update().get(pk=project.pk)
+                evidence_count = project.documents.filter(document_type=VALIDATOR_EVIDENCE_TYPE).count()
+                if evidence_count >= 5:
+                    return Response(
+                        {"file": ["El proyecto ya tiene el máximo de 5 evidencias."]},
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
+
+                serializer = DocumentSerializer(data=request.data)
+                if serializer.is_valid():
+                    serializer.save(project=project)
+                    return Response(serializer.data, status=status.HTTP_201_CREATED)
+                return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
         serializer = DocumentSerializer(data=request.data)
         
         if serializer.is_valid():

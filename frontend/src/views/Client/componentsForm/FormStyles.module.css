@@ -657,6 +657,57 @@
   background: #fffaf4;
 }
 
+.validatorEvidence {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e2dadd;
+  border-radius: 12px;
+}
+
+.validatorEvidence > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #3d3135;
+  font-weight: 700;
+}
+
+.validatorEvidence > p,
+.validatorEvidence > small {
+  color: #685d61;
+}
+
+.projectForm .validatorEvidence input[type='file'] {
+  margin: 10px 0;
+}
+
+.validatorEvidenceList {
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.validatorEvidenceList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 9px 11px;
+  background: #f7f4f5;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.validatorEvidenceList button {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  color: #fff;
+  background: #9d2449;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 .projectForm > button[type='submit'] {
   align-self: flex-end;
   min-width: 150px;

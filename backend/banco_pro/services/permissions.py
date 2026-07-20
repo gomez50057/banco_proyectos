@@ -1,6 +1,10 @@
+def is_responsable(user):
+    return user.is_authenticated and user.groups.filter(name='responsable').exists()
+
+
 def is_project_manager(user):
     return user.is_authenticated and (
-        user.is_staff or user.groups.filter(name='responsable').exists()
+        user.is_staff or is_responsable(user)
     )
 
 

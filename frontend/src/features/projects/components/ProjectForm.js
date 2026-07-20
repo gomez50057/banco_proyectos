@@ -8,7 +8,7 @@ import SectionTitle from '@/views/Client/componentsForm/SectionTitle';
 import DocumentUploadSection from '@/features/projects/components/DocumentUploadSection';
 import TooltipHelp from '@/views/Client/componentsForm/TooltipHelp';
 import ContactSupportIcon from '@mui/icons-material/ContactSupport';
-import { PROJECT_DOCUMENT_FIELDS } from '@/features/projects/projectFormConfig';
+import { PROJECT_DOCUMENT_FIELDS, VALIDATOR_EVIDENCE_FIELD } from '@/features/projects/projectFormConfig';
 import { PROJECT_STATUSES } from '@/shared/projectStatus';
 import ConfirmActionDialog from '@/shared/components/ConfirmActionDialog';
 import styles from '@/views/Client/componentsForm/FormStyles.module.css';
@@ -68,6 +68,7 @@ const ProjectForm = ({
   values,
   isSubmitting,
   adminMode = false,
+  showValidatorEvidence = false,
   existingDocuments = {},
   formId,
   showSubmitButton = true,
@@ -796,6 +797,13 @@ const ProjectForm = ({
               note="Comentarios generales para el usuario."
             />
           </div>
+          {showValidatorEvidence && (
+            <ValidatorEvidenceUpload
+              existingDocuments={existingDocuments[VALIDATOR_EVIDENCE_FIELD.field] || []}
+              files={values[VALIDATOR_EVIDENCE_FIELD.field] || []}
+              setFiles={(files) => setFieldValue(VALIDATOR_EVIDENCE_FIELD.field, files)}
+            />
+          )}
         </>
       )}
 
@@ -816,6 +824,75 @@ const ProjectForm = ({
     </ProjectFormContext.Provider>
   );
 };
+
+const VALIDATOR_EVIDENCE_ACCEPT = '.pdf,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff';
+
+const ValidatorEvidenceUpload = ({ existingDocuments, files, setFiles }) => {
+  const [error, setError] = useState('');
+  const available = Math.max(0, 5 - existingDocuments.length - files.length);
+
+  const addFiles = (event) => {
+    const selectedFiles = Array.from(event.target.files || []);
+    event.target.value = '';
+
+    if (selectedFiles.length > available) {
+      setError(`Solo puedes agregar ${available} archivo${available === 1 ? '' : 's'} más; el límite total es 5.`);
+      return;
+    }
+
+    setError('');
+    setFiles([...files, ...selectedFiles]);
+  };
+
+  return (
+    <div className={styles.validatorEvidence}>
+      <label htmlFor="validator-evidence">Evidencia del reporte de validador compartido</label>
+      <p>Adjunta hasta 5 archivos en total. Solo se aceptan imágenes o documentos PDF.</p>
+      <input
+        id="validator-evidence"
+        type="file"
+        accept={VALIDATOR_EVIDENCE_ACCEPT}
+        multiple
+        disabled={available === 0}
+        onChange={addFiles}
+      />
+      {error && <div className={styles.error} role="alert">{error}</div>}
+      {existingDocuments.length > 0 && (
+        <FileList title="Evidencias guardadas" documents={existingDocuments} />
+      )}
+      {files.length > 0 && (
+        <ul className={styles.validatorEvidenceList}>
+          {files.map((file, index) => (
+            <li key={`${file.name}-${file.lastModified}-${index}`}>
+              <span>{file.name}</span>
+              <button type="button" onClick={() => setFiles(files.filter((_, fileIndex) => fileIndex !== index))}>
+                Eliminar
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <small>{existingDocuments.length + files.length} de 5 archivos</small>
+    </div>
+  );
+};
+
+const FileList = ({ title, documents }) => (
+  <div>
+    <strong>{title}:</strong>
+    <ul className={styles.validatorEvidenceList}>
+      {documents.map((document, index) => {
+        const url = document.file || document.url;
+        const name = document.name || document.nombre || url?.split('/').pop() || `Evidencia ${index + 1}`;
+        return (
+          <li key={document.id || url || index}>
+            {url ? <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+);
 
 const AdminFieldControls = ({ name }) => {
   const context = useContext(ProjectFormContext);

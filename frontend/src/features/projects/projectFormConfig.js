@@ -11,6 +11,16 @@ export const PROJECT_DOCUMENT_FIELDS = [
   { label: 'Otros Estudios y/o Documentos que Complementen el Proyecto', field: 'otros_estudios', type: 'otros_estudios' },
 ];
 
+export const VALIDATOR_EVIDENCE_FIELD = {
+  field: 'evidencia_reporte_validador',
+  type: 'evidencia_reporte_validador',
+};
+
+export const ALL_PROJECT_DOCUMENT_FIELDS = [
+  ...PROJECT_DOCUMENT_FIELDS,
+  VALIDATOR_EVIDENCE_FIELD,
+];
+
 const EMPTY_PROJECT = {
   area_adscripcion: '',
   nombre_registrante: '',
@@ -81,17 +91,18 @@ export const createProjectFormValues = (project = {}, { admin = false } = {}) =>
   region: asArray(project.region),
   municipio: asArray(project.municipio),
   ...Object.fromEntries(PROJECT_DOCUMENT_FIELDS.map(({ field }) => [field, []])),
+  [VALIDATOR_EVIDENCE_FIELD.field]: [],
 });
 
 export const getExistingProjectDocuments = (project = {}) => Object.fromEntries(
-  PROJECT_DOCUMENT_FIELDS.map(({ field, source = field }) => [
+  ALL_PROJECT_DOCUMENT_FIELDS.map(({ field, source = field }) => [
     field,
     Array.isArray(project[source]) ? project[source] : [],
   ]),
 );
 
 export const withoutProjectDocuments = (values) => Object.fromEntries(
-  Object.entries(values).filter(([key]) => !PROJECT_DOCUMENT_FIELDS.some(({ field, source, type }) => (
+  Object.entries(values).filter(([key]) => !ALL_PROJECT_DOCUMENT_FIELDS.some(({ field, source, type }) => (
     key === field || key === source || key === type
   ))),
 );

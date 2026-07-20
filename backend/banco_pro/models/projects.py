@@ -271,6 +271,7 @@ class Document(models.Model):
         ('manifestacion_impacto_ambiental', 'Manifestación Impacto Ambiental'),
         ('render', 'Render'),
         ('otros_estudios', 'Otros Estudios'),
+        ('evidencia_reporte_validador', 'Evidencia del Reporte de Validador Compartido'),
     )
     
     project = models.ForeignKey(FormProject, on_delete=models.CASCADE, related_name='documents')
