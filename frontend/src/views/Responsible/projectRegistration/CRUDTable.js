@@ -68,7 +68,7 @@ const ProjectActionsMenu = ({ project, opening, onEdit, onValidator }) => {
         </MenuItem>
         <MenuItem onClick={() => run(onValidator)}>
           <ListItemIcon><FactCheckOutlinedIcon fontSize="small" /></ListItemIcon>
-          Generar validador
+          Generar reporte de revisión
         </MenuItem>
       </Menu>
     </>
@@ -215,7 +215,7 @@ const visibleProjectColumns = [
 ];
 
 const EMPTY_FILTERS = {
-  user: '', sector: '', tipo_entidad: '', region: '', municipio: '',
+  user: '', sector: '', tipo_entidad: '', estatus: '', region: '', municipio: '',
   beneficiariosMin: '', inversionMin: '', fechaInicial: '', fechaFinal: '', order: 'inversion_desc',
 };
 
@@ -333,7 +333,7 @@ const CRUDTable = () => {
 
   const filteredProjects = useMemo(() => projects
     .filter((project) => (
-      ['user', 'sector', 'tipo_entidad', 'region', 'municipio'].every((field) => (
+      ['user', 'sector', 'tipo_entidad', 'estatus', 'region', 'municipio'].every((field) => (
         !filters[field] || normalizeFilterValue(project[field]) === normalizeFilterValue(filters[field])
       ))
       && (!filters.beneficiariosMin || numberValue(project.beneficiarios) >= Number(filters.beneficiariosMin))
@@ -403,6 +403,7 @@ const CRUDTable = () => {
     user: uniqueValues(projects, 'user'),
     sector: uniqueValues(projects, 'sector'),
     tipo_entidad: uniqueValues(projects, 'tipo_entidad'),
+    estatus: uniqueValues(projects, 'estatus'),
     region: uniqueValues(projects, 'region'),
     municipio: uniqueValues(projects, 'municipio'),
   }), [projects]);
@@ -428,6 +429,7 @@ const CRUDTable = () => {
             <FilterSelect label="Usuario" value={filters.user} values={filterOptions.user} onChange={setFilter('user')} />
             <FilterSelect label="Sector" value={filters.sector} values={filterOptions.sector} onChange={setFilter('sector')} />
             <FilterSelect label="Tipo de entidad" value={filters.tipo_entidad} values={filterOptions.tipo_entidad} onChange={setFilter('tipo_entidad')} />
+            <FilterSelect label="Estatus" value={filters.estatus} values={filterOptions.estatus} onChange={setFilter('estatus')} />
             <FilterSelect label="Región" value={filters.region} values={filterOptions.region} onChange={setFilter('region')} />
             <FilterSelect label="Municipio" value={filters.municipio} values={filterOptions.municipio} onChange={setFilter('municipio')} />
             <TextField label="Beneficiarios mínimos" size="small" type="number" value={filters.beneficiariosMin} onChange={setFilter('beneficiariosMin')} sx={{ width: 180 }} />

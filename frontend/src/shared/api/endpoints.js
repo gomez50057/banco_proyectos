@@ -12,6 +12,7 @@ export const API_ENDPOINTS = Object.freeze({
     create: '/proyecto/',
     save: 'guardar-proyecto/',
     uploadDocument: (projectId) => `/projects/${projectId}/upload-document/`,
+    deleteValidatorEvidence: (projectId, documentId) => `/projects/${projectId}/validator-evidence/${documentId}/`,
     userTable: '/ver-proyectos-usuario/',
     publicTable: '/ver-proyectos-tabla/',
     adminTable: '/ver-proyectos-tabla-admin/',

@@ -171,8 +171,8 @@ const zipStore = (files) => {
 const fetchProjectsForMunicipalPanel = async () => {
   const requests = [
     { source: 'admin', request: getAdminProjectsTable },
-    { source: 'public', request: getPublicProjectsTable },
     { source: 'list', request: getAllProjects },
+    { source: 'public', request: getPublicProjectsTable },
   ];
 
   let lastError = null;
@@ -224,6 +224,12 @@ const formatSummaryValue = (value, format) => {
 const getProjectId = (project) => (
   project?.project_id || project?.id || project?.folio || project?.pk || 'N/A'
 );
+
+const getDocumentUrl = (url) => {
+  if (!url || /^https?:\/\//i.test(url)) return url;
+  const origin = (process.env.NEXT_PUBLIC_API_ORIGIN || '').replace(/\/$/, '');
+  return origin ? `${origin}/${String(url).replace(/^\//, '')}` : url;
+};
 
 const getProjectMunicipality = (project) => {
   const territories = getProjectTerritories(project);
@@ -412,6 +418,7 @@ export default function RegionalProjectsPanel() {
   const selectedAttachments = useMemo(() => (
     selectedProject ? collectProjectAttachments(selectedProject) : []
   ), [selectedProject]);
+  const selectedValidatorEvidence = selectedProject?.evidencia_reporte_validador || [];
 
   return (
     <>
@@ -559,6 +566,24 @@ export default function RegionalProjectsPanel() {
                       </div>
                     )}
                   </section>
+
+                  {selectedValidatorEvidence.length > 0 && (
+                    <section className={styles.section}>
+                      <h3>Evidencia del reporte de validación</h3>
+                      <div className={styles.attachments}>
+                        {selectedValidatorEvidence.map((document, index) => (
+                          <Attachment
+                            key={document.id || index}
+                            attachment={{
+                              label: 'Evidencia del reporte de validación',
+                              name: document.file?.split('/').pop() || `Evidencia ${index + 1}`,
+                              url: getDocumentUrl(document.file),
+                            }}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  )}
 
                 </>
               ) : (

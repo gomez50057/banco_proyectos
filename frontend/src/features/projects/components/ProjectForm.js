@@ -69,6 +69,7 @@ const ProjectForm = ({
   isSubmitting,
   adminMode = false,
   showValidatorEvidence = false,
+  onDeleteValidatorEvidence,
   existingDocuments = {},
   formId,
   showSubmitButton = true,
@@ -802,6 +803,7 @@ const ProjectForm = ({
               existingDocuments={existingDocuments[VALIDATOR_EVIDENCE_FIELD.field] || []}
               files={values[VALIDATOR_EVIDENCE_FIELD.field] || []}
               setFiles={(files) => setFieldValue(VALIDATOR_EVIDENCE_FIELD.field, files)}
+              onDeleteExisting={onDeleteValidatorEvidence}
             />
           )}
         </>
@@ -827,7 +829,7 @@ const ProjectForm = ({
 
 const VALIDATOR_EVIDENCE_ACCEPT = '.pdf,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff';
 
-const ValidatorEvidenceUpload = ({ existingDocuments, files, setFiles }) => {
+const ValidatorEvidenceUpload = ({ existingDocuments, files, setFiles, onDeleteExisting }) => {
   const [error, setError] = useState('');
   const available = Math.max(0, 5 - existingDocuments.length - files.length);
 
@@ -858,7 +860,7 @@ const ValidatorEvidenceUpload = ({ existingDocuments, files, setFiles }) => {
       />
       {error && <div className={styles.error} role="alert">{error}</div>}
       {existingDocuments.length > 0 && (
-        <FileList title="Evidencias guardadas" documents={existingDocuments} />
+        <FileList title="Evidencias guardadas" documents={existingDocuments} onDelete={onDeleteExisting} />
       )}
       {files.length > 0 && (
         <ul className={styles.validatorEvidenceList}>
@@ -877,7 +879,7 @@ const ValidatorEvidenceUpload = ({ existingDocuments, files, setFiles }) => {
   );
 };
 
-const FileList = ({ title, documents }) => (
+const FileList = ({ title, documents, onDelete }) => (
   <div>
     <strong>{title}:</strong>
     <ul className={styles.validatorEvidenceList}>
@@ -887,6 +889,7 @@ const FileList = ({ title, documents }) => (
         return (
           <li key={document.id || url || index}>
             {url ? <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+            {onDelete && document.id && <button type="button" onClick={() => onDelete(document.id)}>Eliminar</button>}
           </li>
         );
       })}

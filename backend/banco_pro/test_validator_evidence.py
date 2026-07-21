@@ -67,3 +67,23 @@ class ValidatorEvidenceUploadTests(TestCase):
 
         self.assertEqual(limit_response.status_code, 400)
         self.assertIn('máximo de 5', limit_response.json()['file'][0])
+
+    def test_only_responsable_can_delete_validator_evidence(self):
+        owner = User.objects.create_user(username='evidence-delete-owner', password='test-password')
+        manager = User.objects.create_user(username='evidence-delete-manager', password='test-password')
+        group, _ = Group.objects.get_or_create(name='responsable')
+        manager.groups.add(group)
+        project = self.create_project(owner)
+        document = Document.objects.create(
+            project=project,
+            document_type='evidencia_reporte_validador',
+            file=SimpleUploadedFile('evidencia.pdf', b'%PDF-1.4\n%%EOF'),
+        )
+        url = f'/projects/{project.project_id}/validator-evidence/{document.id}/'
+
+        self.client.force_login(owner)
+        self.assertEqual(self.client.delete(url).status_code, 403)
+
+        self.client.force_login(manager)
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertFalse(Document.objects.filter(id=document.id).exists())

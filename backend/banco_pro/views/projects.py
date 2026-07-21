@@ -1,5 +1,6 @@
 import json
 import logging
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -34,6 +35,24 @@ VALIDATOR_EVIDENCE_TYPE = 'evidencia_reporte_validador'
 VALIDATOR_EVIDENCE_IMAGE_EXTENSIONS = {
     '.bmp', '.gif', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp',
 }
+MUNICIPAL_VIEW_GROUPS = {'territorial', 'regional', 'municipal', 'region', 'municipio', 'visor-regional', 'visor-municipal'}
+
+
+def _normalize_municipality(value):
+    return ''.join(
+        character for character in unicodedata.normalize('NFD', str(value or '').lower())
+        if unicodedata.category(character) != 'Mn'
+    ).strip()
+
+
+def _can_view_municipal_project(user, project):
+    groups = set(user.groups.values_list('name', flat=True))
+    if not any(group in MUNICIPAL_VIEW_GROUPS or group.startswith(('regional-', 'municipal-', 'region-', 'municipio-', 'visor-regional-', 'visor-municipal-')) for group in groups):
+        return False
+
+    municipality = _normalize_municipality(getattr(getattr(user, 'profile', None), 'municipality', ''))
+    project_municipalities = project.municipio if isinstance(project.municipio, list) else [project.municipio]
+    return bool(municipality) and municipality in {_normalize_municipality(value) for value in project_municipalities}
 
 
 def _validator_evidence_error(uploaded_file):
@@ -200,7 +219,7 @@ class ProjectView(View):
             if not request.user.is_authenticated:
                 return JsonResponse({'error': 'Autenticación requerida'}, status=401)
             project = get_object_or_404(FormProject, project_id=project_id)
-            if not can_access_owned_object(request.user, project):
+            if not can_access_owned_object(request.user, project) and not _can_view_municipal_project(request.user, project):
                 return JsonResponse({'error': 'No autorizado'}, status=403)
             serializer = FormProjectSerializer(project)
             return JsonResponse(serializer.data, safe=False)
@@ -258,10 +277,7 @@ class ProjectView(View):
                     continue
                 if key == 'estatus':
                     value = normalize_project_status(value)
-                    if value not in PROJECT_STATUS_VALUES:
-                        return JsonResponse({'error': 'Estatus inválido'}, status=400)
-                is_blocked = getattr(project, f"{BLOCKED_FIELDS_PREFIX}{key}", False)
-                if not is_blocked and hasattr(project, key):
+                if hasattr(project, key):
                     setattr(project, key, value)
             project.save()
             return JsonResponse({'message': 'Project updated successfully'})
@@ -466,3 +482,19 @@ class DocumentUploadView(APIView):
             serializer.save(project=project)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ValidatorEvidenceDeleteView(APIView):
+    def delete(self, request, project_id, document_id, format=None):
+        if not is_responsable(request.user):
+            return Response({"error": "Solo el rol responsable puede eliminar estas evidencias."}, status=status.HTTP_403_FORBIDDEN)
+
+        document = get_object_or_404(
+            Document,
+            id=document_id,
+            project__project_id=project_id,
+            document_type=VALIDATOR_EVIDENCE_TYPE,
+        )
+        document.file.delete(save=False)
+        document.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Formik } from 'formik';
 import Cookies from 'js-cookie';
 import {
@@ -20,7 +20,7 @@ import {
   getExistingProjectDocuments,
   withoutProjectDocuments,
 } from '@/features/projects/projectFormConfig';
-import { createProject, updateProject, uploadProjectDocument } from '@/shared/api/projectsApi';
+import { createProject, deleteValidatorEvidence, updateProject, uploadProjectDocument } from '@/shared/api/projectsApi';
 import ConfirmActionDialog from '@/shared/components/ConfirmActionDialog';
 import styles from './ProjectDialog.module.css';
 
@@ -68,7 +68,22 @@ const ProjectDialog = ({ open, onClose, project = {}, onSubmit, isEditMode }) =>
   const [errorMessage, setErrorMessage] = useState('');
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const initialValues = useMemo(() => createProjectFormValues(project, { admin: true }), [project]);
-  const existingDocuments = useMemo(() => getExistingProjectDocuments(project), [project]);
+  const initialDocuments = useMemo(() => getExistingProjectDocuments(project), [project]);
+  const [existingDocuments, setExistingDocuments] = useState(initialDocuments);
+
+  useEffect(() => setExistingDocuments(initialDocuments), [initialDocuments]);
+
+  const handleDeleteValidatorEvidence = async (documentId) => {
+    try {
+      await deleteValidatorEvidence(project.project_id, documentId);
+      setExistingDocuments((current) => ({
+        ...current,
+        evidencia_reporte_validador: current.evidencia_reporte_validador.filter((document) => document.id !== documentId),
+      }));
+    } catch (error) {
+      setErrorMessage(error.response?.data?.error || 'No fue posible eliminar la evidencia.');
+    }
+  };
 
   const handleSubmit = async (values, { setSubmitting }) => {
     setErrorMessage('');
@@ -134,6 +149,7 @@ const ProjectDialog = ({ open, onClose, project = {}, onSubmit, isEditMode }) =>
                 confirmationMessage="Se guardarán los cambios, bloqueos, retroalimentación y documentos nuevos del proyecto. Los anexos existentes se conservarán."
                 confirmationLabel="Sí, actualizar"
                 existingDocuments={existingDocuments}
+                onDeleteValidatorEvidence={handleDeleteValidatorEvidence}
                 formId={FORM_ID}
                 isSubmitting={isSubmitting}
                 setFieldValue={setFieldValue}

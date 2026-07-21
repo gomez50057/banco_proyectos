@@ -38,6 +38,10 @@ export const uploadProjectDocument = (projectId, formData, config) => (
   httpClient.post(API_ENDPOINTS.projects.uploadDocument(projectId), formData, config)
 );
 
+export const deleteValidatorEvidence = (projectId, documentId, config) => (
+  httpClient.delete(API_ENDPOINTS.projects.deleteValidatorEvidence(projectId, documentId), config)
+);
+
 export const getUserProjectsTable = () => httpClient.get(API_ENDPOINTS.projects.userTable);
 
 export const getPublicProjectsTable = () => getAllPages(API_ENDPOINTS.projects.publicTable);
