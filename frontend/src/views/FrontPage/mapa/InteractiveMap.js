@@ -139,16 +139,16 @@ const InteractiveMap = () => {
         const fetchData = async () => {
             try {
                 const extraIds = [
-                    '0191b2025562',
-                    '0193d2025553',
-                    '0191b2025547',
-                    '0191b2025530',
-                    '0191b2025512',
-                    '0191b2025499',
-                    '0191b2025490',
-                    '0191b2025485',
-                    '0191b2025478',
-                    '0191b2025469'
+                    '0542G2024003',
+                    'UPL2g2026039',
+                    '0542g2025785',
+                    'UPL2d2026037',
+                    '0572g2025796',
+                    '0572g2025797',
+                    '0742g2025341',
+                    'UPL2g2025793',
+                    'UPL2g2026023',
+                    '0542G2024001'
                 ];
                 const response = await getProjects({ projectIds: extraIds });
                 const projectRows = normalizeArrayResponse(response.data);
